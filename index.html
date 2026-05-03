@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora de Gorjeta - Pensamento Computacional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .subtitulo {
+            text-align: center;
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .porcentagens {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn-porc {
+            flex: 1;
+            padding: 12px;
+            background: #f0f0f0;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+
+        .btn-porc:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-porc.ativo {
+            background: #764ba2;
+            color: white;
+        }
+
+        .btn-calcular {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn-calcular:hover {
+            transform: scale(1.02);
+        }
+
+        .resultado {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .resultado p {
+            margin: 10px 0;
+            font-size: 18px;
+        }
+
+        .gorjeta {
+            font-size: 22px;
+            color: #764ba2;
+            font-weight: bold;
+        }
+
+        .total {
+            font-size: 24px;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .pilares {
+            margin-top: 30px;
+            padding: 20px;
+            background: #e8f4f8;
+            border-radius: 15px;
+            font-size: 14px;
+        }
+
+        .pilares h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .pilares p {
+            margin: 8px 0;
+            color: #555;
+        }
+
+        .pilar-titulo {
+            font-weight: bold;
+            color: #764ba2;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: #999;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍽️ Calculadora de Gorjeta</h1>
+        <div class="subtitulo">Pensamento Computacional - Projeto</div>
+
+        <div class="input-group">
+            <label>💰 Valor da conta (R$)</label>
+            <input type="number" id="valorConta" placeholder="Ex: 100,00" step="0.01">
+        </div>
+
+        <label>🎯 Escolha a porcentagem:</label>
+        <div class="porcentagens">
+            <button class="btn-porc" data-porc="10">10%</button>
+            <button class="btn-porc" data-porc="15">15%</button>
+            <button class="btn-porc" data-porc="20">20%</button>
+        </div>
+
+        <button class="btn-calcular" id="calcular">Calcular Gorjeta</button>
+
+        <div class="resultado" id="resultado">
+            <p>Gorjeta: <span class="gorjeta">R$ 0,00</span></p>
+            <p>Total a pagar: <span class="total">R$ 0,00</span></p>
+        </div>
+
+        <div class="pilares">
+            <h3>🧠 Pensamento Computacional - 4 Pilares</h3>
+            <p><span class="pilar-titulo">🔹 Decomposição:</span> Dividir o problema em partes (valor da conta + porcentagem + cálculo da gorjeta + total).</p>
+            <p><span class="pilar-titual">🔹 Reconhecimento de Padrões:</span> Gorjeta segue sempre a mesma fórmula (valor × porcentagem/100).</p>
+            <p><span class="pilar-titulo">🔹 Abstração:</span> Ignorar detalhes como tipo de restaurante, horário, número de pessoas; focar só em valor e porcentagem.</p>
+            <p><span class="pilar-titulo">🔹 Algoritmo:</span> Passo 1: pegar valor | Passo 2: pegar % | Passo 3: calcular gorjeta | Passo 4: somar total | Passo 5: exibir.</p>
+        </div>
+        <footer>Projeto para disciplina de Pensamento Computacional</footer>
+    </div>
+
+    <script>
+        let porcentagemSelecionada = 10;
+
+        // Selecionar porcentagem
+        const botoes = document.querySelectorAll('.btn-porc');
+        botoes.forEach(botao => {
+            botao.addEventListener('click', function() {
+                botoes.forEach(b => b.classList.remove('ativo'));
+                this.classList.add('ativo');
+                porcentagemSelecionada = parseFloat(this.getAttribute('data-porc'));
+            });
+        });
+        // Ativar primeiro botão por padrão
+        botoes[0].classList.add('ativo');
+
+        // Calcular gorjeta
+        document.getElementById('calcular').addEventListener('click', function() {
+            let valor = parseFloat(document.getElementById('valorConta').value);
+            
+            if (isNaN(valor) || valor <= 0) {
+                alert('Por favor, digite um valor válido para a conta!');
+                return;
+            }
+            
+            let gorjeta = valor * (porcentagemSelecionada / 100);
+            let total = valor + gorjeta;
+            
+            document.querySelector('.gorjeta').innerHTML = `R$ ${gorjeta.toFixed(2)}`;
+            document.querySelector('.total').innerHTML = `R$ ${total.toFixed(2)}`;
+        });
+    </script>
+</body>
+  </html>
